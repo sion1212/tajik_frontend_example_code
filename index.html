@@ -1,0 +1,110 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tajik Project Control Room</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <p class="eyebrow">Tajik Project Control Room</p>
+          <h1>Manage people and posts without React.</h1>
+          <p class="hero-subtitle">
+            A polished vanilla JavaScript dashboard connected to the same Spring backend.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button hero-button" id="refreshButton" type="button">Refresh data</button>
+            <span class="hero-note">Frontend: localhost:3001 · Backend: localhost:8080</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-topline"></div>
+          <div class="visual-meter tall"></div>
+          <div class="visual-meter"></div>
+          <div class="visual-meter short"></div>
+          <div class="visual-feed"><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+      <section class="status-strip" aria-live="polite">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Loading live backend data...</span>
+      </section>
+
+      <section class="summary-grid">
+        <article><span>Users</span><strong id="userCount">0</strong></article>
+        <article><span>Posts</span><strong id="postCount">0</strong></article>
+        <article><span>Active filter</span><strong id="activeFilter">All</strong></article>
+        <article><span>Selected user's posts</span><strong id="selectedUserPostCount">Pick one</strong></article>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Users</p>
+              <h2 id="userFormTitle">Create user</h2>
+            </div>
+            <button class="text-button hidden" id="cancelUserEdit" type="button">Cancel</button>
+          </div>
+
+          <form class="stack-form" id="userForm">
+            <label>Name<input id="userName" placeholder="Example: Zion" required /></label>
+            <label>Email<input id="userEmail" type="email" placeholder="name@example.com" required /></label>
+            <label id="passwordLabel">Password<input id="userPassword" type="password" placeholder="Password" required /></label>
+            <button class="primary-button" id="userSubmitButton" type="submit">Create user</button>
+          </form>
+
+          <div class="list-block">
+            <div class="list-title">
+              <h3>User directory</h3>
+              <select id="userFilter"><option value="all">All posts</option></select>
+            </div>
+            <button class="email-button" id="showEmailsButton" type="button">Show all emails</button>
+            <div class="email-panel hidden" id="emailPanel">
+              <div class="email-panel-header">
+                <strong>All emails</strong>
+                <button id="hideEmailsButton" type="button">Hide</button>
+              </div>
+              <div id="emailList"></div>
+            </div>
+            <div class="item-list" id="userList"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Posts</p>
+              <h2 id="postFormTitle">Write post</h2>
+            </div>
+            <button class="text-button hidden" id="cancelPostEdit" type="button">Cancel</button>
+          </div>
+
+          <form class="stack-form" id="postForm">
+            <label>Author<select id="postAuthor" required><option value="">Choose an author</option></select></label>
+            <label>Title<input id="postTitle" placeholder="Post title" required /></label>
+            <label>Content<textarea id="postContent" placeholder="Write the post content." rows="5" required></textarea></label>
+            <button class="primary-button" id="postSubmitButton" type="submit">Publish post</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="posts-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Board</p>
+            <h2 id="boardTitle">All posts</h2>
+          </div>
+          <span id="visiblePostCount">0 items</span>
+        </div>
+        <div class="post-grid" id="postGrid"></div>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

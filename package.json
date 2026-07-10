@@ -1,0 +1,9 @@
+﻿{
+  "name": "tajik-vanilla-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vanilla HTML, CSS, and JavaScript frontend for Tajik Project.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
