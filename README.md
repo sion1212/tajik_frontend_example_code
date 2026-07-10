@@ -12,7 +12,7 @@ npm.cmd start
 Open:
 
 ```text
-http://localhost:3001
+http://localhost:3000
 ```
 
 The local server proxies browser requests from `/api/*` to `http://localhost:8080/*`, so the Spring backend should be running on port `8080`.
